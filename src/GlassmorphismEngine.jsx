@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { Copy, Check, Sun, Moon, Layers, Wind, Braces, Code, Shuffle, Undo2, Share2, Download, Plus, X, Upload } from "lucide-react";
+import { Copy, Check, Sun, Moon, Layers, Wind, Braces, Code, Shuffle, Undo2, Share2, Download, Plus, X, Upload, LayoutGrid } from "lucide-react";
 
 const hexToRgb = h => { const r=/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h); return r?[parseInt(r[1],16),parseInt(r[2],16),parseInt(r[3],16)]:[255,255,255]; };
 const lum = (r,g,b) => { const c=x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4}; return .2126*c(r)+.7152*c(g)+.0722*c(b); };
@@ -201,6 +201,9 @@ export default function GlassmorphismEngine() {
         .ge-btn{transition:all .18s ease !important}
         .ge-btn:not(:disabled):hover{transform:translateY(-1px) !important;filter:brightness(1.12) !important}
         .ge-btn:disabled{opacity:.35 !important;cursor:not-allowed !important}
+        .ge-hub{text-decoration:none;min-height:36px;min-width:36px;justify-content:center;box-sizing:border-box}
+        .ge-hub:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+        @media (max-width:520px){.ge-hub{padding:0 !important}.ge-hub span{display:none}}
         .ge-preset{transition:all .18s ease}
         .ge-preset:hover{transform:translateY(-2px)}
         .ge-tab:hover{background:rgba(167,139,250,.12) !important}
@@ -237,6 +240,7 @@ export default function GlassmorphismEngine() {
 
         <div style={{...panel,padding:"12px 16px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8,animation:"fadeIn .3s ease"}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
+            <a className="ge-btn ge-hub" href="https://afonsobranco.github.io/" aria-label="All tools" title="All tools" style={{...panel,border:"none",cursor:"pointer",padding:"0 12px",color:txtPri,fontSize:12,display:"flex",alignItems:"center",gap:6}}><LayoutGrid size={14} aria-hidden="true"/><span>All tools</span></a>
             <div style={{width:34,height:34,borderRadius:10,background:"linear-gradient(135deg,#a78bfa,#60a5fa)",display:"flex",alignItems:"center",justifyContent:"center"}}><Layers size={17} color="#fff"/></div>
             <div><div style={{fontSize:15,fontWeight:700,color:txtPri,letterSpacing:"-.4px"}}>Glassmorphism Engine</div><div style={{fontSize:10,color:txtSec,letterSpacing:".4px"}}>CSS GENERATOR · v3</div></div>
           </div>
